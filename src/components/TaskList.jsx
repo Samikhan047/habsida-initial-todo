@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import Task from "./Task";
 
 export default function TaskList({
@@ -24,3 +25,20 @@ export default function TaskList({
     </section>
   );
 }
+
+TaskList.defaultProps = {
+  tasks: [],
+  onDelete: () => {},
+  onToggle: () => {},
+  onEdit: () => {},
+  onUpdate: () => {},
+};
+
+TaskList.propTypes = {
+  tasks: PropTypes.arrayOf(PropTypes.object),
+
+  onDelete: PropTypes.func,
+  onToggle: PropTypes.func,
+  onEdit: PropTypes.func,
+  onUpdate: PropTypes.func,
+};

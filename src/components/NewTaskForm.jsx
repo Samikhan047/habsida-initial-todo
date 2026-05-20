@@ -1,6 +1,9 @@
 import { useState } from "react";
+import PropTypes from "prop-types";
 
-export default function NewTaskForm({ onAdd }) {
+export default function NewTaskForm({
+  onAdd,
+}) {
   const [text, setText] = useState("");
 
   const handleSubmit = (e) => {
@@ -22,10 +25,20 @@ export default function NewTaskForm({ onAdd }) {
           className="new-todo"
           placeholder="What needs to be done?"
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) =>
+            setText(e.target.value)
+          }
           autoFocus
         />
       </form>
     </header>
   );
 }
+
+NewTaskForm.defaultProps = {
+  onAdd: () => {},
+};
+
+NewTaskForm.propTypes = {
+  onAdd: PropTypes.func,
+};

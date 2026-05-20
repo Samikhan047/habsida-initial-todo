@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import TasksFilter from "./TaskFilter";
 
 export default function Footer({
@@ -26,3 +27,17 @@ export default function Footer({
     </footer>
   );
 }
+
+Footer.defaultProps = {
+  filter: "all",
+  setFilter: () => {},
+  clearCompleted: () => {},
+  activeTasksCount: 0,
+};
+
+Footer.propTypes = {
+  filter: PropTypes.string,
+  setFilter: PropTypes.func,
+  clearCompleted: PropTypes.func,
+  activeTasksCount: PropTypes.number,
+};

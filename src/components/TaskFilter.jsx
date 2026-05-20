@@ -1,3 +1,5 @@
+import PropTypes from "prop-types";
+
 export default function TasksFilter({
   filter,
   setFilter,
@@ -33,7 +35,9 @@ export default function TasksFilter({
               ? "selected"
               : ""
           }
-          onClick={() => setFilter("completed")}
+          onClick={() =>
+            setFilter("completed")
+          }
         >
           Completed
         </button>
@@ -41,3 +45,13 @@ export default function TasksFilter({
     </ul>
   );
 }
+
+TasksFilter.defaultProps = {
+  filter: "all",
+  setFilter: () => {},
+};
+
+TasksFilter.propTypes = {
+  filter: PropTypes.string,
+  setFilter: PropTypes.func,
+};

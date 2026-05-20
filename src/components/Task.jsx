@@ -1,4 +1,6 @@
 import { useState } from "react";
+import PropTypes from "prop-types";
+import { formatDistanceToNow } from "date-fns";
 
 export default function Task({
   task,
@@ -7,7 +9,9 @@ export default function Task({
   onEdit,
   onUpdate,
 }) {
-  const [editText, setEditText] = useState(task.description);
+  const [editText, setEditText] = useState(
+    task.description
+  );
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -38,7 +42,11 @@ export default function Task({
           </span>
 
           <span className="created">
-            created just now
+            created{" "}
+            {formatDistanceToNow(task.createdAt, {
+              includeSeconds: true,
+            })}{" "}
+            ago
           </span>
         </label>
 
@@ -59,7 +67,9 @@ export default function Task({
             type="text"
             className="edit"
             value={editText}
-            onChange={(e) => setEditText(e.target.value)}
+            onChange={(e) =>
+              setEditText(e.target.value)
+            }
             autoFocus
           />
         </form>
@@ -67,3 +77,26 @@ export default function Task({
     </li>
   );
 }
+
+Task.defaultProps = {
+  task: {},
+  onDelete: () => {},
+  onToggle: () => {},
+  onEdit: () => {},
+  onUpdate: () => {},
+};
+
+Task.propTypes = {
+  task: PropTypes.shape({
+    id: PropTypes.number,
+    description: PropTypes.string,
+    done: PropTypes.bool,
+    editing: PropTypes.bool,
+    createdAt: PropTypes.instanceOf(Date),
+  }),
+
+  onDelete: PropTypes.func,
+  onToggle: PropTypes.func,
+  onEdit: PropTypes.func,
+  onUpdate: PropTypes.func,
+};
