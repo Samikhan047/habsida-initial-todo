@@ -9,12 +9,14 @@ export default function NewTaskForm({ onAdd }) {
     if (!text.trim()) return;
 
     onAdd(text);
+
     setText("");
   };
 
   return (
     <header className="header">
       <h1>todos</h1>
+
       <form onSubmit={handleSubmit}>
         <input
           className="new-todo"
