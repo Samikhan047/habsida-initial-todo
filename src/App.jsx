@@ -7,12 +7,28 @@ export default function App() {
   const [tasks, setTasks] = useState([
     {
       id: 1,
+      description: "Completed task",
+      done: true,
+      editing: false,
+      createdAt: new Date(),
+    },
+    {
+      id: 2,
+      description: "Editing task",
+      done: false,
+      editing: false,
+      createdAt: new Date(),
+    },
+    {
+      id: 3,
       description: "Active task",
       done: false,
       editing: false,
       createdAt: new Date(),
     },
   ]);
+
+  const [filter, setFilter] = useState("all");
 
   const addTask = (text) => {
     const newTask = {
@@ -64,19 +80,44 @@ export default function App() {
     );
   };
 
+  const clearCompleted = () => {
+    setTasks(tasks.filter((task) => !task.done));
+  };
+
+  const activeTasksCount = tasks.filter(
+    (task) => !task.done
+  ).length;
+
+  const filteredTasks = tasks.filter((task) => {
+    if (filter === "active") {
+      return !task.done;
+    }
+
+    if (filter === "completed") {
+      return task.done;
+    }
+
+    return true;
+  });
+
   return (
     <section className="todoapp">
       <NewTaskForm onAdd={addTask} />
 
       <TaskList
-        tasks={tasks}
+        tasks={filteredTasks}
         onDelete={deleteTask}
         onToggle={toggleTask}
         onEdit={editTask}
         onUpdate={updateTask}
       />
 
-      <Footer />
+      <Footer
+        filter={filter}
+        setFilter={setFilter}
+        clearCompleted={clearCompleted}
+        activeTasksCount={activeTasksCount}
+      />
     </section>
   );
 }

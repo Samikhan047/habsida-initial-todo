@@ -1,15 +1,26 @@
 import TasksFilter from "./TaskFilter";
 
-export default function Footer() {
+export default function Footer({
+  filter,
+  setFilter,
+  clearCompleted,
+  activeTasksCount,
+}) {
   return (
     <footer className="footer">
       <span className="todo-count">
-        1 items left
+        {activeTasksCount} items left
       </span>
 
-      <TasksFilter />
+      <TasksFilter
+        filter={filter}
+        setFilter={setFilter}
+      />
 
-      <button className="clear-completed">
+      <button
+        className="clear-completed"
+        onClick={clearCompleted}
+      >
         Clear completed
       </button>
     </footer>
